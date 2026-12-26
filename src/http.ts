@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { APIError, ConfigurationError, ConnectionError, TimeoutError, errorFor } from "./errors.ts";
 import { VERSION } from "./version.ts";
 
@@ -79,7 +80,7 @@ export function parseRetryAfter(value: string | null, now: number = Date.now()):
 }
 
 export function newIdempotencyKey(): string {
-  return `zs-sdk-${globalThis.crypto.randomUUID()}`;
+  return `zs-sdk-${randomUUID()}`;
 }
 
 export interface Spec {
